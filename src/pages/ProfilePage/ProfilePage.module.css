@@ -1,0 +1,32 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-weight: 700;
+}
+
+.alert {
+  margin-bottom: 16px;
+}
+
+.labelCell {
+  width: 35%;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.actionButton {
+  font-weight: 600;
+  text-transform: none;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding-block: 64px;
+}

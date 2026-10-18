@@ -8,6 +8,7 @@ import { ForgotPasswordPage } from '../pages/ForgotPasswordPage/ForgotPasswordPa
 import { HomePage } from '../pages/HomePage/HomePage.tsx'
 import { LoginPage } from '../pages/LoginPage/LoginPage.tsx'
 import { NotFoundPage } from '../pages/NotFoundPage/NotFoundPage.tsx'
+import { ProfilePage } from '../pages/ProfilePage/ProfilePage.tsx'
 import { RegisterPage } from '../pages/RegisterPage/RegisterPage.tsx'
 import { ResetPasswordPage } from '../pages/ResetPasswordPage/ResetPasswordPage.tsx'
 
@@ -32,7 +33,10 @@ export const router = createBrowserRouter([
       },
       {
         element: <AppLayout />,
-        children: [{ path: 'home', element: <HomePage /> }],
+        children: [
+          { path: 'home', element: <HomePage /> },
+          { path: 'profile', element: <ProfilePage /> },
+        ],
       },
       { path: '*', element: <NotFoundPage /> },
     ],

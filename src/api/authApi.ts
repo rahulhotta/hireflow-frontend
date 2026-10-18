@@ -1,4 +1,6 @@
 import type {
+  ChangePasswordRequest,
+  ChangePasswordResponse,
   CurrentUser,
   ForgotPasswordRequest,
   ForgotPasswordResponse,
@@ -18,6 +20,7 @@ const ME_ENDPOINT = '/v1/auth/me'
 const LOGOUT_ENDPOINT = '/v1/auth/logout'
 const FORGOT_PASSWORD_ENDPOINT = '/v1/auth/forgot-password'
 const RESET_PASSWORD_ENDPOINT = '/v1/auth/reset-password'
+const CHANGE_PASSWORD_ENDPOINT = '/v1/auth/change-password'
 
 export const authApi = {
   register: (payload: RegisterRequest): Promise<RegisterResponse> =>
@@ -45,4 +48,7 @@ export const authApi = {
 
   resetPassword: (payload: ResetPasswordRequest): Promise<ResetPasswordResponse> =>
     http.post<ResetPasswordResponse>(RESET_PASSWORD_ENDPOINT, payload),
+
+  changePassword: (payload: ChangePasswordRequest): Promise<ChangePasswordResponse> =>
+    http.post<ChangePasswordResponse>(CHANGE_PASSWORD_ENDPOINT, payload),
 }

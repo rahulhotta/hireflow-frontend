@@ -20,8 +20,10 @@ export function toApiError(error: unknown): ApiError {
     return error
   }
   if (axios.isAxiosError(error)) {
-    const data = error.response?.data as { message?: string } | undefined
-    return new ApiError(data?.message ?? error.message, error.response?.status ?? 0)
+    // FastAPI errors use { detail }; detail is an array for 422 validation errors.
+    const data = error.response?.data as { message?: string; detail?: unknown } | undefined
+    const detail = typeof data?.detail === 'string' ? data.detail : undefined
+    return new ApiError(data?.message ?? detail ?? error.message, error.response?.status ?? 0)
   }
   if (error instanceof Error) {
     return new ApiError(error.message, 0)

@@ -46,6 +46,16 @@ export interface ResetPasswordResponse {
   message: string
 }
 
+export interface ChangePasswordRequest {
+  password: string
+  current_password: string
+}
+
+export interface ChangePasswordResponse {
+  status: string
+  message: string
+}
+
 export interface CurrentUser {
   id: string
   full_name: string

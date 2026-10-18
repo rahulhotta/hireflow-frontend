@@ -11,8 +11,8 @@ import {
   Toolbar,
   Typography,
 } from '@mui/material'
-import { KeyboardArrowDown, Logout, Person } from '@mui/icons-material'
-import { useNavigate } from 'react-router-dom'
+import { AccountCircleOutlined, KeyboardArrowDown, Logout, Person } from '@mui/icons-material'
+import { Link as RouterLink, useNavigate } from 'react-router-dom'
 import { APP_NAME, ROUTES } from '../../../constants/index.ts'
 import { clearSession } from '../../../utils/authSession.ts'
 import { authApi } from '../../../api/authApi.ts'
@@ -26,6 +26,11 @@ export function TopBar() {
 
   const openMenu = (event: MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget)
   const closeMenu = () => setAnchorEl(null)
+
+  const handleProfile = () => {
+    closeMenu()
+    navigate(ROUTES.profile)
+  }
 
   const handleLogout = async () => {
     closeMenu()
@@ -48,7 +53,12 @@ export function TopBar() {
       sx={{ borderBottom: 1, borderColor: 'divider' }}
     >
       <Toolbar sx={{ justifyContent: 'space-between' }}>
-        <Typography variant="h6" component="div" sx={{ fontWeight: 700, color: 'primary.main' }}>
+        <Typography
+          variant="h6"
+          component={RouterLink}
+          to={ROUTES.home}
+          sx={{ fontWeight: 700, color: 'primary.main', textDecoration: 'none' }}
+        >
           {APP_NAME}
         </Typography>
 
@@ -92,6 +102,12 @@ export function TopBar() {
               </Box>
             )}
             {user && <Divider />}
+            <MenuItem onClick={handleProfile}>
+              <ListItemIcon>
+                <AccountCircleOutlined fontSize="small" />
+              </ListItemIcon>
+              Profile
+            </MenuItem>
             <MenuItem onClick={handleLogout}>
               <ListItemIcon>
                 <Logout fontSize="small" />
