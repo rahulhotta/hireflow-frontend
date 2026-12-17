@@ -1,7 +1,6 @@
 import axios from 'axios'
 import { env } from '../config/env.ts'
 import { ROUTES } from '../constants/index.ts'
-import { clearSession, isAuthenticated } from '../utils/authSession.ts'
 import { toApiError } from './ApiError.ts'
 
 export const axiosClient = axios.create({
@@ -17,13 +16,11 @@ axiosClient.interceptors.response.use(
   (response) => response,
   (error: unknown) => {
     const apiError = toApiError(error)
-    // A 401 while we think we're logged in means the cookie expired or was
-    // revoked: clear it and hard-redirect to login so all in-memory state resets.
-    if (apiError.statusCode === 401 && isAuthenticated()) {
-      clearSession()
-      if (window.location.pathname !== ROUTES.login) {
-        window.location.assign(ROUTES.login)
-      }
+    // A 401 from /auth/me just means "signed out" and is handled by AuthProvider.
+    const isSessionProbe = axios.isAxiosError(error) && !!error.config?.url?.endsWith('/auth/me')
+    // Any other 401 means the cookie expired or was revoked: hard-redirect so all in-memory state resets.
+    if (apiError.statusCode === 401 && !isSessionProbe && window.location.pathname !== ROUTES.login) {
+      window.location.assign(ROUTES.login)
     }
     return Promise.reject(apiError)
   },

@@ -1,10 +1,7 @@
 export const APP_NAME = 'HireFlow'
 
 export const ROUTES = {
-  home: '/home',
-  register: '/register',
+  home: '/',
   login: '/login',
-  forgotPassword: '/forgot-password',
-  resetPassword: '/reset-password',
   profile: '/profile',
 } as const

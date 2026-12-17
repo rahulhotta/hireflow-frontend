@@ -105,3 +105,23 @@
   width: 100%;
   max-width: 440px;
 }
+
+.title {
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-top: 8px;
+  margin-bottom: 24px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.alert {
+  margin-bottom: 16px;
+}
+
+.submitButton {
+  padding-block: 9.6px;
+  font-weight: 600;
+  text-transform: none;
+}

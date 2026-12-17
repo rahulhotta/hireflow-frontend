@@ -14,15 +14,13 @@ import {
 import { AccountCircleOutlined, KeyboardArrowDown, Logout, Person } from '@mui/icons-material'
 import { Link as RouterLink, useNavigate } from 'react-router-dom'
 import { APP_NAME, ROUTES } from '../../../constants/index.ts'
-import { clearSession } from '../../../utils/authSession.ts'
-import { authApi } from '../../../api/authApi.ts'
-import { useCurrentUser } from '../../../features/auth/useCurrentUser.ts'
+import { useAuth } from '../../../features/auth/useAuth.ts'
 
 export function TopBar() {
   const navigate = useNavigate()
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
   const menuOpen = Boolean(anchorEl)
-  const { user } = useCurrentUser()
+  const { user, logout } = useAuth()
 
   const openMenu = (event: MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget)
   const closeMenu = () => setAnchorEl(null)
@@ -34,15 +32,8 @@ export function TopBar() {
 
   const handleLogout = async () => {
     closeMenu()
-    try {
-      await authApi.logout()
-    } catch {
-      // Ignore server failure; local logout still proceeds below.
-    } finally {
-      // Always drop the local session so a failed request can't leave the user stuck logged in.
-      clearSession()
-      navigate(ROUTES.login, { replace: true })
-    }
+    await logout()
+    navigate(ROUTES.login, { replace: true })
   }
 
   return (
